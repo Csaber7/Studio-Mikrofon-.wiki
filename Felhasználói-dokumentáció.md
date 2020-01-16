@@ -3,6 +3,9 @@
 > Feladat: Raspberry Pi 3 B+ mikroszámítógéppel egy működő rendszer elkészítése, kiegészítve szenzorokkal, érzékelőkkel. Legyen képes adatokat elmenteni, megosztani.
 
 ***
+### Raspberry Pi 3 B+
+Processzor: Broadcom BCM2837 négymagos A53 (ARM v8), 64 bites SoC processzorMemória: 1 GB LPDDR2 SDRAM Bluetooth: Cypress BLE chip 2,4 Ghz/5,0 GHz IEEE 802.11ACEthernet: Gigabit Ethernet USB 2.0 (300Mbps max) csatlakozáson keresztülUSB: 4 USB 2.0 portCsatlakozás: 40 tűs GPIO csatlakozóHDMI: 1 db teljes HDMIVideo: MIPI DSI kijelzőport, MIPI CSI kameraport ésamp; 4 pólusú sztereó kimenet és kompozit videó portMultimédia: H.264, MPEG-4 dekódolás (1080p30). H.264 kódolás (1080p30). OpenGL ES 1.1/2.0 grafikaTároló: microSD kártyahely az operációs rendszer betöltéséhez és az adattároláshozÁramellátás: USB csatlakozó, 5,1 V / 2,5 A DCPOE kompatibilis
+***
 ### Működés röviden:
 A mikrofonra szerelt szenzor érzékeli a beállított távolságon, ha valaki a mikrofon előtt van.  Ekkor bekapcsolja a mikrofont, elindítja a felvételt, aminek input-ja a mikrofon. A bakapcsolásról e-mail-t küld a megadott címre. Ha a felhasználó a beállított távolságon kívül van, a felvétel leáll. A működések idejéről, időtartamairól statisztikát készít. A bekapcsolt állapot ideje alatt a mátrix kijelzőn is a működést igazoló karakterek vannak. A felhasználó tájékoztatására a hangerő mérése is a programba került, így használat közben a kijelzőn láthatja, ha túl halk, vagy túl hangos a hangja.
 
