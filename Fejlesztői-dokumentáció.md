@@ -78,5 +78,10 @@ Audio: Stereo, 32 Ohm, 108 dB, 20 Hz - 20000 Hz,
 
 ![myimage-alt-tag](https://d7qztf2ityad6.cloudfront.net/21661/21661_pictures_product_eshot_1.png?f=RM1920,800)
 ***
+### Jumper kábel
+Ezen kábelek segitségével könnyedén alakíthatsz ki forrasztás nélküli kötéseket a Raspberry PI GPIO portjai és egyéb eszközök csatlakozói között. A kábel ANYA-ANYA kivitelű, mindkét végén szabványos 0.1" (2.54mm) fejekkel szerelt csatlakozó hüvely van. Így könnyedén lehet akár egymás mellé sorolva csatlakoztatni.
+
+![myimage-alt-tag](https://www.rpibolt.hu/img/15922/RPI-862115/RPI-862115.jpg?time=1566229000)
+***
 
 #  itt lesz a kód a részletesebb magyarázattal
