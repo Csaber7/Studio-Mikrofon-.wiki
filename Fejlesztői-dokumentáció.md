@@ -80,9 +80,6 @@ Audio: Stereo, 32 Ohm, 108 dB, 20 Hz - 20000 Hz,
 Ezen kábelek segitségével könnyedén alakíthatsz ki forrasztás nélküli kötéseket a Raspberry PI GPIO portjai és egyéb eszközök csatlakozói között. A kábel ANYA-ANYA kivitelű, mindkét végén szabványos 0.1" (2.54mm) fejekkel szerelt csatlakozó hüvely van. Így könnyedén lehet akár egymás mellé sorolva csatlakoztatni.
 
 ![myimage-alt-tag](https://www.rpibolt.hu/img/15922/RPI-862115/RPI-862115.jpg?time=1566229000)
-***
-
-#  itt lesz a kód a részletesebb magyarázattal
 
 ---------------------------------------------------------
 
@@ -96,23 +93,35 @@ pi@raspberrypi:~ $ sudo pip3 install pyaudio
 ***
 # Forráskód
 
-import pyaudio
-import wave
-import RPi.GPIO as IO
-IO.setwarnings(False)
-IO.setmode(IO.BOARD)
-IO.setup(11, IO.IN)
+ import pyaudio
 
-#Felvett hangfelvetelek szama
-rec_no=1
+ import wave
 
-#Audio adatai
-form_1 = pyaudio.paInt16
-chans = 1
-samp_rate = 44100
-chunk = 4096
-record_secs = 3
-dev_index = 2
+ import RPi.GPIO as IO
+
+ IO.setwarnings(False)
+
+ IO.setmode(IO.BOARD)
+
+ IO.setup(11, IO.IN)
+
+ #Felvett hangfelvetelek szama
+
+ rec_no=1
+
+ #Audio adatai
+
+ form_1 = pyaudio.paInt16
+
+ chans = 1
+
+ samp_rate = 44100
+
+ chunk = 4096
+
+ record_secs = 3
+
+ dev_index = 2
 
 
 while 1:
