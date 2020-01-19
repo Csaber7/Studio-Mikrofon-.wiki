@@ -96,13 +96,13 @@ pi@raspberrypi:~ $ sudo pip3 install pyaudio
 
 ### Open Python 3.x and type the following (I use IDLE):
 
->>> import pyaudio
+ import pyaudio
 
->>> p = pyaudio.PyAudio()
+ p = pyaudio.PyAudio()
 
->>> for ii in range(p.get_device_count()):
+ for ii in range(p.get_device_count()):
 
->>>     print(p.get_device_info_by_index(ii).get('name'))
+     print(p.get_device_info_by_index(ii).get('name'))
 
 import pyaudio
 
@@ -127,9 +127,9 @@ audio = pyaudio.PyAudio() # create pyaudio instantiation
 ### create pyaudio stream
 stream = audio.open(format = form_1,rate = samp_rate,channels = chans, \
 
-                    input_device_index = dev_index,input = True, \
+                   input_device_index = dev_index,input = True, \
 
-                    frames_per_buffer=chunk)
+                   frames_per_buffer=chunk)
 
 print("recording")
 
