@@ -1,7 +1,5 @@
 # Studio Microphone Project
-**b**
-_b_
-`b`
+
 ### Raspberry Pi 3 B+
 
 Processzor: Broadcom BCM2837 négymagos A53 (ARM v8), 64 bites SoC processzorMemória: 1 GB LPDDR2 SDRAM Bluetooth: Cypress BLE chip 2,4 Ghz/5,0 GHz IEEE 802.11ACEthernet: Gigabit Ethernet USB 2.0 (300Mbps max) csatlakozáson keresztülUSB: 4 USB 2.0 portCsatlakozás: 40 tűs GPIO csatlakozóHDMI: 1 db teljes HDMIVideo: MIPI DSI kijelzőport, MIPI CSI kameraport ésamp; 4 pólusú sztereó kimenet és kompozit videó portMultimédia: H.264, MPEG-4 dekódolás (1080p30). H.264 kódolás (1080p30). OpenGL ES 1.1/2.0 grafikaTároló: microSD kártyahely az operációs rendszer betöltéséhez és az adattároláshozÁramellátás: USB csatlakozó, 5,1 V / 2,5 A DCPOE kompatibilis
@@ -94,79 +92,61 @@ pi@raspberrypi:~ $ sudo apt-get install libportaudio0 libportaudio2 libportaudio
 
 pi@raspberrypi:~ $ sudo pip3 install pyaudio
 
-### Open Python 3.x and type the following (I use IDLE):
 
- import pyaudio
-
- p = pyaudio.PyAudio()
-
- for ii in range(p.get_device_count()):
-
-     print(p.get_device_info_by_index(ii).get('name'))
+***
+# Forráskód
 
 import pyaudio
-
 import wave
+import RPi.GPIO as IO
+IO.setwarnings(False)
+IO.setmode(IO.BOARD)
+IO.setup(11, IO.IN)
 
-form_1 = pyaudio.paInt16 # 16-bit resolution
+#Felvett hangfelvetelek szama
+rec_no=1
 
-chans = 1 # 1 channel
-
-samp_rate = 44100 # 44.1kHz sampling rate
-
-chunk = 4096 # 2^12 samples for buffer
-
-record_secs = 3 # seconds to record
-
-dev_index = 2 # device index found by p.get_device_info_by_index(ii)
-
-wav_output_filename = 'test1.wav' # name of .wav file
-
-audio = pyaudio.PyAudio() # create pyaudio instantiation
-
-### create pyaudio stream
-stream = audio.open(format = form_1,rate = samp_rate,channels = chans, \
-
-                   input_device_index = dev_index,input = True, \
-
-                   frames_per_buffer=chunk)
-
-print("recording")
-
-frames = []
-
-### loop through stream and append audio chunks to frame array
-
-for ii in range(0,int((samp_rate/chunk)*record_secs)):
-
-    data = stream.read(chunk)
-
-    frames.append(data)
-
-print("finished recording")
-
-### stop the stream, close it, and terminate the pyaudio instantiation
-
-stream.stop_stream()
-
-stream.close()
-
-audio.terminate()
+#Audio adatai
+form_1 = pyaudio.paInt16
+chans = 1
+samp_rate = 44100
+chunk = 4096
+record_secs = 3
+dev_index = 2
 
 
-### save the audio frames as .wav file
+while 1:
+    if(IO.input(11)==False):
+        audio = pyaudio.PyAudio()
 
-wavefile = wave.open(wav_output_filename,'wb')
+        stream = audio.open(format = form_1, rate = samp_rate, channels = chans, \
+                        input_device_index = dev_index, input = True, \
+                        frames_per_buffer=chunk)
 
-wavefile.setnchannels(chans)
+        print("recording")
+        frames = []
 
-wavefile.setsampwidth(audio.get_sample_size(form_1))
+        
+        while(IO.input(11)==False):
+            data = stream.read(chunk)
+            frames.append(data)
+    
+        print("finished recording")
 
-wavefile.setframerate(samp_rate)
+        stream.stop_stream()
+        stream.close()
+        audio.terminate()
 
-wavefile.writeframes(b''.join(frames))
+        #Audio mentese
+        wavefile = wave.open(str(rec_no), 'wb')
+        wavefile.setnchannels(chans)
+        wavefile.setsampwidth(audio.get_sample_size(form_1))
+        wavefile.setframerate(samp_rate)
+        wavefile.writeframes(b''.join(frames))
+        wavefile.close()
+        print("Audiofajlok szama: ",rec_no,"\n")
+        rec_no += 1
 
-wavefile.close()
 
 
 
