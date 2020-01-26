@@ -1,0 +1,81 @@
+# Forráskód
+
+ /* 
+A Python kód indítása terminálból:
+cd Documents/Python (cd= change directory, Documents/Python= elérési hely)
+python3 beadando.py (a mentett dokumentum neve .py formátumba)
+*/
+
+/*
+megkérdezzük a Raspberry-t, hogy kommunikál-e az audio eszközzel:
+lsusb -t
+Válasz: „Class = Audio, Driver = snd-usb-audio” (A Pi az USB mikrofont olvassa)
+audió eszközök telepítése a Raspberry Pi-hez:
+sudo apt-get install libportaudio0 libportaudio2 libportaudiocpp0 portaudio19-dev
+Ha ez sikerrel járt, akkor telepítés:
+sudo pip3 install pyaudio
+
+Megnyitjuk a Python szoftvert és importáljuk a pyaudio fájlt, ellenőrizzük az output-ot:
+>>> import pyaudio
+>>> p = pyaudio.PyAudio()
+>>> for ii in range(p.get_device_count()):
+>>>     print(p.get_device_info_by_index(ii).get('name'))
+*/
+
+#A hangfelvétel kódja:
+
+# Importálások, és a Pi beállítása
+import pyaudio
+import wave
+import RPi.GPIO as IO
+IO.setwarnings(False)
+IO.setmode(IO.BOARD)
+IO.setup(11, IO.IN)
+
+#Felvett hangfelvetelek szamának beállításához, 1-ről indul
+rec_no=1
+
+#Audio adatai
+form_1 = pyaudio.paInt16  # 16-bit felbontás
+chans = 1                 # 1-es csatorna
+samp_rate = 44100         # 44.1 kHz mintavétel
+chunk = 4096              # 2^12 pufferminták
+record_secs = 3           # felvételi idő
+dev_index = 2             /* eszközindex, amelyet a p.get_device_info_by_index(ii) talált */
+
+# A szenzor előtt van-e valaki:
+while 1: if(IO.input(11)==False): audio = pyaudio.PyAudio()
+    # A hang felvétele:
+    stream = audio.open(format = form_1, rate = samp_rate, channels = chans, \
+                    input_device_index = dev_index, input = True, \
+                    frames_per_buffer=chunk)
+
+    # Tájékoztatunk a felvétel elindulásáról:
+    print("recording")
+    frames = []
+
+    
+    while(IO.input(11)==False):
+        data = stream.read(chunk)
+        frames.append(data)
+
+    # Tájékoztatunk a felvétel befejezéséről:
+    print("finished recording")
+
+    # A stream leállítása, bezárása:
+    stream.stop_stream()
+    stream.close()
+    audio.terminate()
+
+    #Audio mentése .wav fájlba
+    wavefile = wave.open(str(rec_no), 'wb')
+    wavefile.setnchannels(chans)
+    wavefile.setsampwidth(audio.get_sample_size(form_1))
+    wavefile.setframerate(samp_rate)
+    wavefile.writeframes(b''.join(frames))
+    # Bezárás
+    wavefile.close()
+    # Kiírjuk a fájlok számát egy változóval, soremelés nélkül:
+    print("Audiofajlok szama: ",rec_no,"\n")
+    # A felvételek számának növelése:
+    rec_no += 1
